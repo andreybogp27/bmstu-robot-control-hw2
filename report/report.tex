@@ -20,22 +20,8 @@
 Пределы углов и скоростей взяты из паспорта KUKA. 3D-модель — из открытого репозитория \href{https://github.com/kroshu/kuka_robot_descriptions}{kroshu/kuka\_robot\_descriptions} (лицензия Apache-2.0). В нём робот разделён на основание и шесть звеньев в общей системе координат. Звенья переведены в STL, у двух самых подробных уменьшено число граней.
 
 Сцену собирает программа \texttt{build\_scene.py}. Она загружает звенья, ставит шесть вращательных сочленений на оси $z_0\dots z_5$, задаёт пределы и строит иерархию «основание, сочленение 1, звено 1, …, сочленение 6, звено 6, маркер, \texttt{tip}». Характерная точка \texttt{tip} находится на конце маркера длиной 100 мм. Сочленения работают в кинематическом режиме, шаг симуляции 10 мс.
-Иерархия объектов сцены:
-\begin{Verbatim}[fontsize=\small]
-KUKA_LBR_iisy8
-├ base
-└ joint1
-  ├ link1
-  └ joint2
-    ├ link2
-    └ joint3 … joint5 (так же: звено и следующее сочленение)
-      └ joint6
-        ├ link6
-        ├ marker, marker_tip
-        └ tip
-Work: plate, stand, circle, P1, P2, P3
-Camera
-\end{Verbatim}
+Иерархия объектов показана на рис.~\ref{f:tree}.
+\begin{figure}[H]\centering\includegraphics[height=.46\textheight]{../figures/hierarchy.png}\caption{Иерархия объектов сцены в CoppeliaSim}\label{f:tree}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{../figures/scene.png}\caption{Сцена в CoppeliaSim, кадр видео: красным показан след маркера}\end{figure}
 
 \section{Кинематическая модель}
